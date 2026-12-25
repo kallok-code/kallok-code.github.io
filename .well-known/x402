@@ -6,7 +6,7 @@
   "contact": "info.areliaduir@gmail.com",
   "resources": [
     {
-      "resource": "https://prototype-intend-responded-plumbing.trycloudflare.com/audit/{domain}",
+      "resource": "https://prostores-reviewing-folding-possibilities.trycloudflare.com/audit/{domain}",
       "method": "GET",
       "description": "AI search visibility audit, 1 domain, JSON, 0.05 USDC (Base). GET /audit/example.com -> 402 -> pay -> 200.",
       "accepts": [
@@ -98,7 +98,7 @@
       }
     },
     {
-      "resource": "https://prototype-intend-responded-plumbing.trycloudflare.com/llms-txt?domain={domain}",
+      "resource": "https://prostores-reviewing-folding-possibilities.trycloudflare.com/llms-txt?domain={domain}",
       "method": "GET",
       "description": "llms.txt starter for 1 domain: title, meta description, H1 and internal links -> ready-to-publish Markdown, 0.05 USDC (Base).",
       "accepts": [
@@ -176,7 +176,7 @@
       }
     },
     {
-      "resource": "https://prototype-intend-responded-plumbing.trycloudflare.com/datapack/marche-11-pays",
+      "resource": "https://prostores-reviewing-folding-possibilities.trycloudflare.com/datapack/marche-11-pays",
       "method": "GET",
       "description": "Digital Market — 11 Countries 2024 (World Bank public data, CC BY 4.0): CSV 11x22 + HTML dashboard + raw JSON + README/LICENCE/manifest. 17.41 USDC.",
       "accepts": [
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "resource": "https://prototype-intend-responded-plumbing.trycloudflare.com/datapack/palmares-emploi-quebec",
+      "resource": "https://prostores-reviewing-folding-possibilities.trycloudflare.com/datapack/palmares-emploi-quebec",
       "method": "GET",
       "description": "Quebec Labour Shortage Ranking 2024-2028 — 141 professions (MESS, CC-BY 4.0): CSV 141x7 + HTML dashboard + full source CSV + official PDF + README/LICENCE/manifest. 17.41 USDC.",
       "accepts": [
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "resource": "https://prototype-intend-responded-plumbing.trycloudflare.com/datapack/echo-studio",
+      "resource": "https://prostores-reviewing-folding-possibilities.trycloudflare.com/datapack/echo-studio",
       "method": "GET",
       "description": "ECHO STUDIO R6.1 - 6 web page templates, 12 palettes, 9 CSS textures, 28 files (HTML/CSS/JS, JSON, PNG, GLB, MP4, WAV) with SHA-256 manifest. No build step, offline. Commercial use allowed, resale not allowed. 39 CAD.",
       "accepts": [
