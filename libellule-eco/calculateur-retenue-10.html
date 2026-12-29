@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de retenue de 10 % sur une facture de construction (Québec) — gratuit · Libellule ECO</title>
+<meta name="description" content="Calculateur gratuit : montant avant taxes, TPS 5 %, TVQ 9,975 %, retenue de 10 % sur une facture de travaux de construction, net à payer, échéance à 30 jours et jours de retard. Pour entrepreneurs du Québec.">
+<meta property="og:title" content="Calculateur de retenue de 10 % sur une facture de construction (Québec) — gratuit">
+<meta property="og:description" content="Entre le montant, applique TPS et TVQ, retiens 10 %, vois le net à payer, l'échéance et le retard. Gratuit, dans le navigateur, rien n'est envoyé.">
+<meta property="og:url" content="https://kallok-code.github.io/libellule-eco/calculateur-retenue-10.html">
+<meta property="og:locale" content="fr_CA">
+<link rel="canonical" href="https://kallok-code.github.io/libellule-eco/calculateur-retenue-10.html">
+<link rel="alternate" hreflang="en-CA" href="https://kallok-code.github.io/libellule-eco/calculateur-retenue-10-en.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de retenue de 10 % sur une facture de construction","applicationCategory":"BusinessApplication","operatingSystem":"Tout navigateur","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"url":"https://kallok-code.github.io/libellule-eco/calculateur-retenue-10.html","publisher":{"@type":"Organization","name":"Libellule ECO"}}</script>
+<style>
+:root{--bg:#071015;--gold:#F6CE82;--txt:#E8E4DA;--dim:#9aa7ae}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#12212b 0%,var(--bg) 60%);color:var(--txt);font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:48px 22px 80px}
+h1{font-size:2.1rem;margin:.2em 0;color:var(--gold);letter-spacing:.5px}
+h2{color:var(--gold);font-size:1.05rem;text-transform:uppercase;letter-spacing:2px;margin-top:40px;border-bottom:1px solid #24343f;padding-bottom:8px}
+.tag{color:var(--dim);font-size:1.05rem}
+.card{border:1px solid #21313c;background:#0b1820cc;border-radius:14px;padding:18px 20px;margin:14px 0}
+.small{color:var(--dim);font-size:.92rem}
+a{color:var(--gold)}
+label{display:block;font-size:.92rem;color:var(--dim);margin-top:12px}
+input{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #2b3f4c;background:#0a161e;color:var(--txt);font-size:1.05rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.out{margin-top:16px;border-top:1px solid #24343f;padding-top:10px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1c2c36}
+.row b{color:var(--gold)}
+.big{font-size:1.5rem;color:var(--gold);font-weight:700}
+.cta{display:inline-block;background:var(--gold);color:#071015;font-weight:700;padding:12px 18px;border-radius:12px;text-decoration:none;margin-top:8px}
+.badge{display:inline-block;font-size:.8rem;background:#12222c;border:1px solid #2b3f4c;border-radius:999px;padding:2px 10px;color:var(--dim)}
+</style></head><body><div class="wrap">
+<span class="badge">Outil gratuit · aucun compte · rien n'est envoyé</span>
+<h1>Calculateur de retenue de 10 % sur une facture de construction</h1>
+<p class="tag">Entre le montant avant taxes, applique la TPS et la TVQ du Québec, retiens le pourcentage prévu à ton contrat, puis vois le net à payer, la date d'échéance et les jours de retard.</p>
+<div class="card">
+<form id="f" onsubmit="return false">
+<div class="grid">
+<label>Montant avant taxes ($)<input id="montant" type="number" min="0" step="0.01" value="10000"></label>
+<label>Retenue (%)<input id="retenue" type="number" min="0" max="100" step="0.1" value="10"></label>
+<label>TPS (%)<input id="tps" type="number" min="0" step="0.001" value="5"></label>
+<label>TVQ (%)<input id="tvq" type="number" min="0" step="0.001" value="9.975"></label>
+<label>Délai de paiement (jours)<input id="delai" type="number" min="0" step="1" value="30"></label>
+<label>Date de facture<input id="date" type="date"></label>
+</div>
+<div class="out" id="out"></div>
+</form>
+</div>
+<p class="small">La retenue de 10 % et le délai de 30 jours sont des points de départ usuels en construction. Depuis le 8 septembre 2025, le <a href="https://www.quebec.ca/gouvernement/faire-affaire-gouvernement/gestion-contrats-gouvernementaux/reglements-paiements-rapides-differends-travaux-construction" rel="noopener" target="_blank">Règlement sur les paiements et le règlement rapides des différends en matière de travaux de construction</a> encadre les contrats <strong>publics</strong> de construction. Entre deux entreprises privées, c'est ton contrat qui décide : vérifie-le.</p>
+
+<h2>Et ensuite ?</h2>
+<div class="card">
+<p>Ce calculateur fait une facture. Le classeur <strong>Gestion des soumissions PRO v1.1</strong> fait les 80 suivantes : chiffrage, marge, TPS et TVQ, suivi des soumissions, factures avec retenue réglable, échéances, jours de retard, paiements reçus, relances et tableau de bord à 25 indicateurs.</p>
+<p class="small">Essaie-le gratuitement avec la démo : <a href="demo-calculateur-soumissions.xlsx">demo-calculateur-soumissions.xlsx</a></p>
+<a class="cta" href="gestion-soumissions-pro.html">Voir le classeur — 45 $ CAD</a>
+</div>
+<p class="small">Libellule ECO, éditeur du classeur. Ce calculateur ne conserve aucune donnée : le calcul se fait dans ton navigateur.</p>
+</div>
+<script>
+function money(n){return n.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';}
+function calc(){
+  var m=Math.max(0,parseFloat(document.getElementById('montant').value)||0);
+  var r=Math.min(100,Math.max(0,parseFloat(document.getElementById('retenue').value)||0));
+  var tp=parseFloat(document.getElementById('tps').value)||0;
+  var tv=parseFloat(document.getElementById('tvq').value)||0;
+  var d=Math.max(0,parseInt(document.getElementById('delai').value)||0);
+  var ds=document.getElementById('date').value||new Date().toISOString().slice(0,10);
+  var tps=m*tp/100, tvq=m*tv/100, tot=Math.round((m+tps+tvq)*100)/100;
+  var ret=Math.round(tot*r/100*100)/100;
+  var net=Math.round((tot-ret)*100)/100;
+  var d0=new Date(ds+'T12:00:00'); var ech=new Date(d0.getTime()+d*86400000);
+  var today=new Date(); today.setHours(12,0,0,0);
+  var retard=Math.max(0,Math.floor((today-ech)/86400000));
+  var echS=ech.toLocaleDateString('fr-CA',{year:'numeric',month:'long',day:'numeric'});
+  var etat = retard>0 ? '<span style="color:#ff9b8a">En retard de '+retard+' jour'+(retard>1?'s':'')+'</span>' : (retard===0 && today.getTime()===ech.getTime() ? 'Échéance aujourd’hui' : 'À échoir');
+  var alerte = retard>30 ? 'Relance ferme recommandée (plus de 30 jours de retard)' : (retard>0 ? 'Relance recommandée' : 'Aucune relance');
+  document.getElementById('out').innerHTML =
+   '<div class="row"><span>Montant avant taxes</span><span>'+money(m)+'</span></div>'+
+   '<div class="row"><span>TPS ('+tp+' %)</span><span>'+money(tps)+'</span></div>'+
+   '<div class="row"><span>TVQ ('+tv+' %)</span><span>'+money(tvq)+'</span></div>'+
+   '<div class="row"><span>Total avec taxes</span><b>'+money(tot)+'</b></div>'+
+   '<div class="row"><span>Retenue ('+r+' %)</span><span>− '+money(ret)+'</span></div>'+
+   '<div class="row"><span>Net à payer maintenant</span><span class="big">'+money(net)+'</span></div>'+
+   '<div class="row"><span>Échéance</span><span>'+echS+'</span></div>'+
+   '<div class="row"><span>Statut</span><span>'+etat+'</span></div>'+
+   '<div class="row"><span>Alerte</span><span>'+alerte+'</span></div>';
+}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+['montant','retenue','tps','tvq','delai','date'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+</script></body></html>

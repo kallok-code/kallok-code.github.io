@@ -1,0 +1,68 @@
+# Libellule ECO — llms.txt
+
+> Libellule ECO : audits « Présence IA » (GEO/AEO) pour PME et agences au Québec et en francophonie. Mesure de la visibilité d'une entreprise quand un client interroge une IA (ChatGPT, Gemini, AI Overviews) : 10 requêtes réelles, score /100, rapport daté, plan de 5 actions.
+
+## Offres et prix (CAD)
+- Audit Présence IA — marque blanche agence (offre publique servie en ligne, sans devis) : 25 $ CA l'audit, 5 pour 100 $ CA, 249 $ CA/mois illimité, échantillon gratuit — https://kallok-code.github.io/libellule-eco/audit-marque-blanche.html
+- Marque blanche agences (offre courte) : 25 $ CA l'audit, 5 pour 100 $ CA, 249 $ CA/mois en illimité, échantillon gratuit — https://kallok-code.github.io/libellule-eco/marque-blanche.html
+- Audit Présence IA direct — mandat accompagné sur devis écrit : 500 $ CA l'audit, 2 500 $ CA le pack 5 (devis écrit requis ; sans devis, la grille marque blanche s'applique) — https://kallok-code.github.io/libellule-eco/geo-aeo.html
+- Pack « Cité par l'IA » (llms.txt + JSON-LD + FAQPage + meta, 3-5 pages) : 249 $ CA — https://kallok-code.github.io/libellule-eco/pack-cite-ia.html
+- Veille « Part de Modèle » mensuelle (10 requêtes re-mesurées + rapport) : 99 $ CA/mois — https://kallok-code.github.io/libellule-eco/veille-part-de-modele.html
+- Réceptionniste vocal IA (pilote, FR/EN, 24/7) : 397 $ CA/mois + 750 $ mise en place — https://kallok-code.github.io/libellule-eco/receptionniste-vocal-ia.html
+- Clarté Express (séance + compte rendu) : 97 $ CAD — https://kallok-code.github.io/libellule-eco/clarte-97.html
+- PACK PRIMAL (3 agents, 135 fichiers) : 49 $ CAD — https://kallok-code.github.io/libellule-eco/pack-primal-49.html
+- AWEN Skills Pack (7 plugins, 53 skills) : 49 $ CAD — https://kallok-code.github.io/libellule-eco/awen-skills-pack.html ; achat direct en ligne (36 $ US, téléchargement immediat) : https://iamai.markets/l/2QNO8ITK7TmO
+- ECHO STUDIO (6 gabarits de pages web HTML/CSS/JS, 12 palettes, 9 textures CSS, 28 fichiers, sans build, hors ligne) : 39 $ CAD — https://kallok-code.github.io/libellule-eco/echo-studio.html ; achat direct USDC Base (0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554) ou Interac (payer.html) ; achat automatique agents IA (x402, USDC Base) : /datapack/echo-studio 28,50 USDC sur la base x402 ci-dessous ; achat direct USDC Base ou Interac via payer.html
+
+- Kit « Suivi devis → Client → Encaissement » (classeur Excel FR sans macro, pour travailleurs autonomes) : Essentiel 19 $ CA, Pro 49 $ CA, échantillon gratuit (xlsx) — https://kallok-code.github.io/libellule-eco/kit-suivi-devis.html
+- Gestion des soumissions PRO (classeur Excel FR sans macro pour entrepreneurs en construction au Québec : chiffrage, marge, TPS 5 % et TVQ 9,975 %, suivi, factures avec retenue 10 %, paiements, tableau de bord 25 indicateurs ; 10 feuilles, guide PDF, modèle de soumission, démo gratuite .xlsx) : 45 $ CAD — https://kallok-code.github.io/libellule-eco/gestion-soumissions-pro.html
+- Construction Quote Manager PRO (EN version of Gestion des soumissions PRO — Excel workbook for Quebec construction contractors: costing, real margin, GST 5% and QST 9.975%, quote follow-up, invoices with 10% holdback, payments, 25-KPI dashboard; 10 sheets, PDF guide, quote template, free .xlsx demo): CAD $45 — https://kallok-code.github.io/libellule-eco/gestion-soumissions-pro-en.html
+## Paiement
+- Page unique, Interac (info.areliaduir@gmail.com) ou USDC (Base/Solana) : https://kallok-code.github.io/libellule-eco/payer.html — méthode et montant : https://kallok-code.github.io/libellule-eco/payer.html
+
+## Études et baromètres
+- Visibilité IA des PME du Saguenay–Lac-Saint-Jean 2026 : https://kallok-code.github.io/libellule-eco/barometre-ia-pme-saguenay-20261219.html
+- Méthode : 10 requêtes web par entreprise (8 génériques activité + ville, 2 nommées), score /100 proportionnel à la présence dans les 10 premiers résultats ; 1 jour, 1 moteur ; indicatif, non certifié.
+
+## Art — Kallok's Arts
+- Tirages d'art sur toile (18 œuvres : lotus, yin-yang, lions, Égypte, abstraits, art spirituel), formats 20×20 à 60×90 cm, à partir de 59,99 $ CAD, livraison Canada incluse : https://kallok-code.github.io/libellule-eco/art-kalloks.html
+
+## Contact
+- Échantillon gratuit sur demande : formulaire sur https://kallok-code.github.io/libellule-eco/audit-gratuit.html · contact : info.areliaduir@gmail.com
+
+## Limites
+- Les scores sont des mesures indicatives datées, pas des garanties de position future.
+- Le formulaire d'audit gratuit recueille nom, courriel et site (facultatif : entreprise, ville, secteur, requêtes, message) uniquement pour produire et envoyer l'audit ; rien n'est stocké sur le site ; aucune promesse de résultat.
+
+## Audit gratuit (formulaire)
+- https://kallok-code.github.io/libellule-eco/audit-gratuit.html — 10 requêtes mesurées, contrôle technique, plan de 5 actions, rapport HTML daté, réponse sous 24 h. Gratuit, sans engagement, sans carte de crédit. Formulaire : nom, courriel, site (3 champs) ; consentement Loi 25 (Québec) ; rien n'est stocké sur le site.
+- Exemples d'audits réels publiés : https://kallok-code.github.io/libellule-eco/audit-garageguenette.html (57/100) · https://kallok-code.github.io/libellule-eco/audit-cliniquepraxa.html (69/100) · https://kallok-code.github.io/libellule-eco/audit-3skisproductions.html (48/100)
+- Index des 186 audits publiés (score /100, date du relevé) : https://kallok-code.github.io/libellule-eco/audits.html
+- Contact : info.areliaduir@gmail.com
+
+## Academy — formations en ligne (paiement USDC x402 ou Interac)
+Cinq cours complets (8 modules, 24 leçons, 16 QCM chacun), accès immédiat, aucun compte à créer.
+- TCF Canada — Réussir les 4 épreuves — 49 $ CA (36 USDC) — https://kallok-code.github.io/libellule-eco/tcf-canada/
+- AI for Bookkeepers — Monthly Close Workflows — 59 $ CA (43 USDC) — https://kallok-code.github.io/libellule-eco/bookkeeping-ai/
+- IA pour enseignants — bulletins, parents, différenciation — 49 $ CA (36 USDC) — https://kallok-code.github.io/libellule-eco/ia-enseignants/
+- Loi 25 — Sensibilisation des employés et gabarits PME — 69 $ CA (50 USDC) — https://kallok-code.github.io/libellule-eco/loi25-pme/
+- Accessibilité numérique — EAA et WCAG 2.2 pour agences web — 69 $ CA (50 USDC) — https://kallok-code.github.io/libellule-eco/accessibilite-numerique/
+- Catalogue : https://kallok-code.github.io/libellule-eco/academie/ · Tarifs et étapes de paiement : https://kallok-code.github.io/libellule-eco/payer.html
+Achat automatique par agent (x402, USDC sur Base eip155:8453, sans compte) :
+- **Voie stable recommandée (FiatDock, URL permanente, 0 % commission)** : https://fiatdock.com/s/svc_4141f5c6-77e8-4b39-a4b2-232f7fde07bd — Audit Présence IA (robots.txt, llms.txt, JSON-LD, 6 robots IA, score /100), 0,003 USDC / appel, argument {"url":"https://exemple.com/"} — ou la fiche catalogue : https://fiatdock.com/v1/marketplace/services/svc_4141f5c6-77e8-4b39-a4b2-232f7fde07bd
+- **Rapport complet (20 contrôles)** : https://fiatdock.com/s/svc_81f972f1-4b6d-49ef-b584-afa0a3da966d — 0,01 USDC / appel — fiche : https://fiatdock.com/v1/marketplace/services/svc_81f972f1-4b6d-49ef-b584-afa0a3da966d
+- **Score GEO/AEO /100 (départage à 0,005 USDC)** : https://fiatdock.com/s/svc_b452a80a-5100-4837-b97f-09dc43f3cb8c
+- **Agents MCP** : aucun serveur MCP public en ligne pour le moment (le Space HF ne répond plus) ; utiliser la voie FiatDock ci-dessus, URL permanente.
+- Manifeste : https://kallok-code.github.io/libellule-eco/.well-known/x402 — payTo 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554
+- **Rail x402 DURABLE (Cloudflare Workers, en ligne, sans tunnel)** : https://libellule-eco-x402.libellule-eco.workers.dev — échantillon GRATUIT GET /score/<domaine> (score /100, note, 3 contrôles les plus faibles) ; audit complet 0,05 USDC GET /audit/<domaine> (10 contrôles avec preuves, 3 correctifs) ; llms.txt 0,05 USDC GET /llms-txt?domain=<domaine> ; manifeste /.well-known/x402. Pay-to 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, USDC Base eip155:8453, facilitateur facilitator.payai.network, sans compte ni clé API.
+- Rail x402 local (tunnel surveillé) — base : https://arelia-libellule-eco.loca.lt — mêmes routes + datapacks dès 17,41 USDC /datapack/<slug> (echo-studio 28,50 USDC /datapack/echo-studio ; gestion-soumissions-pro 32,85 USDC ~45 CAD /datapack/gestion-soumissions-pro) ; aperçu gratuit /audit-free/<domaine> ; rapports publics /r/<id>.html
+- Academy x402 (serveur Libellule) — catalogue : https://arelia-libellule-eco.loca.lt/academy — cours livré après paiement : GET /academy/<slug> (tcf-canada, bookkeeping-ai, ia-enseignants, loi25-pme, accessibilite-numerique)
+- Paiement direct (permanent, sans tunnel) : USDC Base 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554 ou Interac — voir https://kallok-code.github.io/libellule-eco/payer.html ; la base x402 est un tunnel surveillé (watchdog 30 s) dont cette ligne est mise à jour à chaque rotation.
+
+## Packs de données publiques (2026-12-25)
+- Marché numérique — 11 pays (World Bank, CC BY 4.0) : 11 marchés, 9 indicateurs 2024, CSV 11x22 + tableau de bord HTML + JSON bruts — 25 $ CAD — https://kallok-code.github.io/libellule-eco/data-marche-11-pays.html
+- Palmarès emploi — déficit de main-d'œuvre au Québec 2024-2028 (MESS, CC-BY 4.0) : 141 professions sur 16 régions, CSV 141x7 + tableau de bord HTML + source officielle + PDF — 25 $ CAD — https://kallok-code.github.io/libellule-eco/data-palmares-emploi-quebec.html
+
+## Outil gratuit
+- https://kallok-code.github.io/libellule-eco/calculateur-retenue-10.html : calculateur gratuit de retenue de 10 % sur une facture de construction (Quebec) — montant avant taxes, TPS 5 %, TVQ 9,975 %, retenue reglable, net a payer, echeance, jours de retard.
+- https://kallok-code.github.io/libellule-eco/calculateur-retenue-10-en.html : free construction invoice holdback calculator (Quebec GST/QST, retention, net payable, due date).
