@@ -33,9 +33,9 @@
       ]
     },
     {
-      "resource": "https://arelia-libellule-eco.loca.lt/datapack/gestion-soumissions-pro",
+      "resource": "https://libellule-eco-x402.libellule-eco.workers.dev/datapack/gestion-soumissions-pro",
       "method": "GET",
-      "description": "GESTION DES SOUMISSIONS PRO v1.0 — classeur Excel FR sans macro (8 feuilles) + guide PDF + modele de soumission + licence + demo ; entrepreneurs construction Quebec ; 32.85 USDC (~45 CAD), USDC Base, ZIP livre apres paiement.",
+      "description": "GESTION DES SOUMISSIONS PRO v1.1 — classeur Excel FR sans macro (10 feuilles) + guide PDF + modele de soumission + licence + demo ; entrepreneurs construction Quebec ; 32.85 USDC (~45 CAD), USDC Base, ZIP 250449 octets SHA-256 4f0b307095af32ad18d0d452a92aeca5aee5dba4f716115ea59cb8a9e14caf0e livre apres paiement verifie.",
       "accepts": [
         {
           "scheme": "exact",
