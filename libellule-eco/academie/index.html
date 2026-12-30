@@ -497,7 +497,7 @@ a{color:var(--gold-dark)}
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Académie Lumière — maquette de démonstration, aucune transaction réelle.</span>
+    <span>© 2026 Académie Lumière — paiement Interac (info.areliaduir@gmail.com) ou USDC ; accès par clé après vérification.</span>
     <span>Fait avec soin, en clair et en calme.</span>
   </div>
 </footer>
@@ -1312,7 +1312,7 @@ function viewCart(){
   '<section class="wrap page-head">' +
     '<p class="eyebrow"><span class="eyebrow-line"></span>Panier</p>' +
     '<h1 class="page-title">Ton panier</h1>' +
-    '<p class="lead-sm">' + count + ' formation' + (count > 1 ? 's' : '') + ' prête' + (count > 1 ? 's' : '') + ' à rejoindre ton espace. Paiement simulé pour la maquette : aucune carte demandée.</p>' +
+    '<p class="lead-sm">' + count + ' formation' + (count > 1 ? 's' : '') + ' prête' + (count > 1 ? 's' : '') + ' à rejoindre ton espace. Paiement réel : Interac à info.areliaduir@gmail.com (message « ACADEMY »), USDC Base 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, ou USDC Solana 7RVU9fR6w5uCrChTecuRJNUMsss5QZEaKT8uhpn84kPS. Aucune carte demandée sur le site.</p>' +
   '</section>' +
   '<section class="wrap">' +
     '<div class="cart-layout">' +
@@ -1331,7 +1331,7 @@ function viewCart(){
             '<div class="field"><label for="ordName">Prénom</label><input id="ordName" name="ordName" type="text" autocomplete="given-name" value="' + esc(state.user ? state.user.name : '') + '" required></div>' +
             '<div class="field"><label for="ordEmail">Courriel</label><input id="ordEmail" name="ordEmail" type="email" autocomplete="email" value="' + esc(state.user ? state.user.email : '') + '" required></div>' +
             '<p class="form-msg" id="orderMsg" role="alert" aria-live="assertive"></p>' +
-            '<button type="submit" class="btn btn-gold btn-block">Créer ma commande (sans paiement)</button>' +
+            '<button type="submit" class="btn btn-gold btn-block">Créer ma commande</button>' +
           '</form>' +
           '<p class="small muted">Paiement : USDC Base 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, USDC Solana 7RVU9fR6w5uCrChTecuRJNUMsss5QZEaKT8uhpn84kPS, ou virement Interac info.areliaduir@gmail.com (message « ACADEMY »). <a href=\"https://kallok-code.github.io/libellule-eco/payer.html\" target=\"_blank\" rel=\"noopener\">payer.html</a>. Après le paiement, écris à info.areliaduir@gmail.com avec le hash de la transaction ; l\'accès est ouvert dès réception.</p>' +
         '</div>' +
@@ -1361,7 +1361,7 @@ function viewAide(){
       '<h2>Comment ça marche&nbsp;?</h2>' +
       '<ol class="steps">' +
         '<li><strong>Choisis un parcours</strong> dans le catalogue et ajoute-le au panier.</li>' +
-        '<li><strong>Passe la commande</strong> avec ton prénom et ton courriel : l\'inscription est immédiate (maquette sans paiement réel).</li>' +
+        '<li><strong>Passe la commande</strong> avec ton prénom et ton courriel : tu reçois un numéro de commande et les instructions de paiement (Interac ou USDC), puis ta clé d\'accès par courriel après vérification.</li>' +
         '<li><strong>Avance leçon par leçon</strong>, coche ce qui est terminé, puis réussis le quiz final (seuil 70 %) pour débloquer ton certificat.</li>' +
       '</ol>' +
     '</div>' +
