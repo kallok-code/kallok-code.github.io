@@ -902,6 +902,8 @@ function viewCourse(slug){
   } else {
     cta = '<button type="button" class="btn btn-gold" data-action="add-cart" data-slug="' + slug + '">Ajouter au panier</button>' +
       '<a class="btn btn-ghost" href="#/lecon/' + slug + '/' + firstLesson.id + '">Essayer la première leçon</a>' +
+      '<a class="btn btn-line" href="https://libellule-eco-x402.libellule-eco.workers.dev/academy/' + slug + '" target="_blank" rel="noopener">Payer en USDC (x402) — 43 USDC sur Base</a>' +
+      '<a class="btn btn-ghost" href="mailto:info.areliaduir@gmail.com?subject=ACADEMY%20' + slug + '">Payer autrement — courriel</a>' +
       (cartNow ? '<p class="in-cart-note">Déjà dans ton panier · <a href="#/panier">Voir le panier (' + state.cart.length + ')</a></p>' : '');
   }
 
