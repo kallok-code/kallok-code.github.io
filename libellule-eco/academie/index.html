@@ -529,6 +529,7 @@ var ICON = {
 /* ======================= ÉTAT ======================= */
 var state = null;
 var lastOrder = null;
+var LUMIERE_SERVICE = 'https://libellule-eco-x402.libellule-eco.workers.dev';
 var lastQuiz = null;
 var cat = { q: '', category: '', sort: 'default' };
 
@@ -957,6 +958,9 @@ function viewLesson(slug, lessonId){
   var l = lessons[idx];
   setTitle(l.title + ' · ' + c.title);
   var enr = state.enrollments[slug] || null;
+  if (!enr && idx > 0){
+    return '<section class="wrap narrow"><div class="auth-card"><p class="eyebrow"><span class="eyebrow-line"></span>Aperçu gratuit</p><h1 class="page-title">' + esc(l.title) + '</h1><p class="lead-sm">La première leçon de « ' + esc(c.title) + ' » est offerte. Pour débloquer les ' + lessons.length + ' leçons et le quiz final, commande la formation : tu reçois une référence de commande et les instructions de paiement.</p><a class="btn btn-gold" href="#/formation/' + slug + '">Voir la formation</a></div></section>';
+  }
   var doneIds = enr ? enr.lessons : [];
   var isDone = doneIds.indexOf(l.id) !== -1;
   var total = lessons.length;
@@ -1180,7 +1184,7 @@ function viewAccount(){
           '<p class="form-msg" id="loginMsg" role="alert" aria-live="assertive"></p>' +
           '<button class="btn btn-gold" type="submit">Se connecter</button>' +
         '</form>' +
-        '<p class="small muted auth-note">Maquette : aucune vérification par mot de passe. Tes inscriptions, ta progression et tes certificats restent dans ce navigateur (localStorage).</p>' +
+        '<p class="small muted auth-note">Compte local : aucune vérification par mot de passe. Tes inscriptions, ta progression et tes certificats restent dans ce navigateur (localStorage).</p>' +
       '</div>' +
     '</section>';
   }
@@ -1266,15 +1270,15 @@ function viewCart(){
       '<section class="wrap narrow">' +
         '<div class="auth-card confirm">' +
           '<div class="confirm-icon" aria-hidden="true">' + ICON.check + '</div>' +
-          '<p class="eyebrow"><span class="eyebrow-line"></span>Commande confirmée</p>' +
+          '<p class="eyebrow"><span class="eyebrow-line"></span>Commande reçue — paiement en attente</p>' +
           '<h1 class="page-title">Merci ' + esc(lastOrder.name) + ' !</h1>' +
-          '<p class="lead-sm">Ta commande est confirmée : ' + lastOrder.slugs.length + ' formation' + (lastOrder.slugs.length > 1 ? 's ont été ajoutées' : ' a été ajoutée') + ' à ton espace, avec accès immédiat. Tu peux commencer dès maintenant.</p>' +
+          '<p class="lead-sm">Ta commande de ' + lastOrder.slugs.length + ' formation' + (lastOrder.slugs.length > 1 ? 's est enregistrée' : ' est enregistrée') + (lastOrder.ref ? ' sous la référence <strong>' + esc(lastOrder.ref) + '</strong> (total ' + esc(String(lastOrder.total_cad || '')) + ' $ CA)' : '') + '. <strong>Aucun paiement n’a encore été reçu</strong> : la commande est en <strong>attente de paiement</strong>.</p>' +
           '<ul class="order-list">' + list + '</ul>' +
           '<div class="hero-cta" style="margin-bottom:14px">' +
             '<a class="btn btn-gold" href="#/compte">Aller à mes formations</a>' +
             '<a class="btn btn-ghost" href="#/formations">Continuer mes achats</a>' +
           '</div>' +
-          '<p class="small muted">Un courriel de confirmation partirait vers ' + esc(lastOrder.email) + ' (non envoyé dans cette maquette) · aucun paiement réel n\'a été demandé.</p>' +
+          '<p class="small muted">Prochaine étape : paie le total (<strong>' + esc(String(lastOrder.total_cad || '')) + ' $ CA</strong>) par Interac à info.areliaduir@gmail.com (message « ACADEMY ' + esc(lastOrder.ref || '') + ' ») ou en USDC Base (0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, référence ' + esc(lastOrder.ref || '') + '), puis écris à info.areliaduir@gmail.com avec ta référence et ta preuve. L’accès est ouvert après vérification du paiement.</p>' +'<p><a class="btn btn-gold btn-sm" href="mailto:info.areliaduir@gmail.com?subject=ACADEMY%20' + encodeURIComponent(lastOrder.ref || '') + '">Écrire à info.areliaduir@gmail.com</a></p>' +
         '</div>' +
       '</section>';
     }
@@ -1331,7 +1335,7 @@ function viewCart(){
             '<div class="field"><label for="ordName">Prénom</label><input id="ordName" name="ordName" type="text" autocomplete="given-name" value="' + esc(state.user ? state.user.name : '') + '" required></div>' +
             '<div class="field"><label for="ordEmail">Courriel</label><input id="ordEmail" name="ordEmail" type="email" autocomplete="email" value="' + esc(state.user ? state.user.email : '') + '" required></div>' +
             '<p class="form-msg" id="orderMsg" role="alert" aria-live="assertive"></p>' +
-            '<button type="submit" class="btn btn-gold btn-block">Créer ma commande</button>' +
+            '<button type="submit" class="btn btn-gold btn-block">Envoyer ma commande</button>' +
           '</form>' +
           '<p class="small muted">Paiement : USDC Base 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, USDC Solana 7RVU9fR6w5uCrChTecuRJNUMsss5QZEaKT8uhpn84kPS, ou virement Interac info.areliaduir@gmail.com (message « ACADEMY »). <a href=\"https://kallok-code.github.io/libellule-eco/payer.html\" target=\"_blank\" rel=\"noopener\">payer.html</a>. Après le paiement, écris à info.areliaduir@gmail.com avec le hash de la transaction ; l\'accès est ouvert dès réception.</p>' +
         '</div>' +
@@ -1481,16 +1485,36 @@ function handleOrder(f){
   if (!state.cart.length){ render(false); return; }
   if (!state.user) state.user = { name: name, email: email };
   var bought = state.cart.slice();
-  /* PATCH SA_P2_ACADEMY 20261225: plus d'inscription avant paiement — la cle payee ouvre l'acces via keyForm */
-  state.cart = [];
-  var order = { name: state.user.name, email: state.user.email, slugs: bought, date: new Date().toISOString() };
-  state.orders = state.orders || [];
-  state.orders.push(order);
-  if (state.orders.length > 20) state.orders = state.orders.slice(-20);
-  lastOrder = order;
-  persist();
-  toast('Commande confirmée — ' + bought.length + (bought.length > 1 ? ' formations ajoutées' : ' formation ajoutée') + ' à ton espace.');
-  render(false);
+  if (typeof fetch !== 'function'){
+    msg.textContent = 'Service de commande indisponible dans ce navigateur — écris à info.areliaduir@gmail.com.';
+    msg.className = 'form-msg err';
+    return;
+  }
+  msg.textContent = 'Envoi de la commande…';
+  msg.className = 'form-msg';
+  fetch(LUMIERE_SERVICE + '/academie/ordre', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: name, email: email, slugs: bought }) })
+    .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j }; }, function(){ return { status: r.status, j: {} }; }); })
+    .then(function(res){
+      if (res.status === 200 || res.status === 201){
+        var j = res.j || {};
+        var order = { name: state.user.name, email: state.user.email, slugs: bought, date: new Date().toISOString(), ref: j.ref, etat: j.etat || 'en_attente_paiement', total_cad: j.total_cad };
+        state.cart = [];
+        state.orders = state.orders || [];
+        state.orders.push(order);
+        if (state.orders.length > 20) state.orders = state.orders.slice(-20);
+        lastOrder = order;
+        persist();
+        toast('Commande reçue — paiement en attente (' + j.ref + ')');
+        render(false);
+      } else {
+        msg.textContent = 'Le service de commande est momentanément indisponible (' + res.status + ') — ta commande N\'EST PAS enregistrée et ton panier est conservé. Réessaie dans quelques minutes ou écris à info.areliaduir@gmail.com.';
+        msg.className = 'form-msg err';
+      }
+    })
+    .catch(function(){
+      msg.textContent = 'Service de commande injoignable — commande non enregistrée, panier conservé. Écris à info.areliaduir@gmail.com.';
+      msg.className = 'form-msg err';
+    });
 }
 function handleQuizSubmit(f){
   var slug = f.getAttribute('data-slug');
