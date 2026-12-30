@@ -1066,6 +1066,9 @@ function viewQuiz(slug){
   if (!c) return view404('quiz/' + (slug || ''));
   setTitle('Quiz final · ' + c.title);
   var enr = state.enrollments[slug] || null;
+  if (!enr){
+    return '<section class="wrap narrow"><div class="auth-card"><p class="eyebrow"><span class="eyebrow-line"></span>Aperçu gratuit</p><h1 class="page-title">Quiz final</h1><p class="lead-sm">Le quiz final de « ' + esc(c.title) + ' » est réservé aux acheteurs. Commande la formation pour débloquer les leçons et le quiz.</p><a class="btn btn-gold" href="#/formation/' + slug + '">Voir la formation</a></div></section>';
+  }
   var saved = (enr && enr.quiz && enr.quiz.passed) ? enr.quiz : null;
   var show = !!(lastQuiz && lastQuiz.slug === slug && lastQuiz.submitted);
   var lq = show ? lastQuiz : null;
@@ -1520,6 +1523,7 @@ function handleQuizSubmit(f){
   var slug = f.getAttribute('data-slug');
   var c = bySlug(slug);
   if (!c) return;
+  if (!state.enrollments[slug]){ toast('Quiz final réservé aux acheteurs.'); return; }
   var answers = [];
   var missing = [];
   c.quiz.forEach(function(q, i){
@@ -1593,6 +1597,7 @@ document.addEventListener('click', function(e){
     var lid = t.getAttribute('data-lesson');
     if (!bySlug(ls)) return;
     var wasEnrolled = !!state.enrollments[ls];
+    if (!wasEnrolled){ toast('Aperçu gratuit : la progression démarre après l\'achat de la formation.'); return; }
     var enr = ensureEnrollment(ls);
     var i = enr.lessons.indexOf(lid);
     if (i === -1) enr.lessons.push(lid); else enr.lessons.splice(i, 1);
