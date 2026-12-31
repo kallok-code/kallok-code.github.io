@@ -356,6 +356,22 @@ a{color:var(--gold-dark)}
 .order-box .field{margin-bottom:12px;min-width:0}
 .order-box .small{margin:10px 0 0}
 
+/* ---------- Deja paye ? (acces par reference) ---------- */
+.access-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 30px;box-shadow:var(--shadow-sm);margin:26px 0 8px;max-width:760px}
+.access-box h2{font-family:var(--serif);font-size:24px;margin:0 0 6px;line-height:1.2}
+.access-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:16px 0 4px}
+.access-row .field{flex:1 1 240px;min-width:0}
+.access-row .btn{flex:none}
+.access-msg{min-height:22px;font-size:14.5px;color:#a34441;margin:8px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.access-msg.ok{color:#2f6b3d}
+.access-box .small{margin:12px 0 0}
+@media (max-width:720px){
+  .access-box{padding:22px 18px}
+  .access-row{flex-direction:column;align-items:stretch}
+  .access-row .btn{width:100%;justify-content:center}
+  .access-row .field{flex:0 0 auto}
+}
+
 /* ---------- Aide ---------- */
 .guarantee-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 8px}
 .guarantee{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px;box-shadow:var(--shadow-sm)}
@@ -532,6 +548,72 @@ var lastOrder = null;
 var LUMIERE_SERVICE = 'https://libellule-eco-x402.libellule-eco.workers.dev';
 var lastQuiz = null;
 var cat = { q: '', category: '', sort: 'default' };
+var ACCESS_KEY = 'al_v1_acces';
+/* Contenu paye par reference (lecons + quiz avec reponses), livre par GET /academie/acces/<ref>.
+   Stocke dans localStorage sous ACCESS_KEY ; jamais publie dans la page. */
+var ACADEMY_CONTENU = {};
+function loadAccess(){
+  var out = {};
+  var raw = null;
+  try { raw = localStorage.getItem(ACCESS_KEY); } catch (e) { return out; }
+  if (!raw) return out;
+  var s = null;
+  try { s = JSON.parse(raw); } catch (e) { return out; }
+  if (!s || typeof s !== 'object') return out;
+  Object.keys(s).forEach(function(ref){
+    var e = s[ref];
+    if (e && typeof e === 'object' && e.contenu && typeof e.contenu === 'object') out[ref] = e;
+  });
+  return out;
+}
+function persistAccess(){
+  try { localStorage.setItem(ACCESS_KEY, JSON.stringify(ACADEMY_CONTENU)); } catch (e) {}
+}
+function accessForSlug(slug){
+  var refs = Object.keys(ACADEMY_CONTENU);
+  for (var i = 0; i < refs.length; i++){
+    var e = ACADEMY_CONTENU[refs[i]];
+    if (e && e.contenu && e.contenu[slug]) return { ref: refs[i], contenu: e.contenu[slug] };
+  }
+  return null;
+}
+function paidLessonBody(slug, lessonId, mi){
+  var a = accessForSlug(slug);
+  if (!a) return '';
+  var list = a.contenu.lecons;
+  if (!list || typeof list !== 'object') return '';
+  /* Forme Worker SA9 : cle "mi|lessonId" (ex. "0|m1l1") ; on accepte aussi l'id seul et les tableaux. */
+  if (mi != null && list[mi + '|' + lessonId] != null) return String(list[mi + '|' + lessonId]);
+  if (list[lessonId] != null) return String(list[lessonId]);
+  if (Array.isArray(list)){
+    for (var i = 0; i < list.length; i++){
+      if (list[i] && list[i].id === lessonId) return String(list[i].body || '');
+    }
+    return '';
+  }
+  var keys = Object.keys(list);
+  for (var k = 0; k < keys.length; k++){
+    var parts = keys[k].split('|');
+    if (parts[parts.length - 1] === lessonId) return String(list[keys[k]] || '');
+  }
+  return '';
+}
+function paidQuiz(slug){
+  var a = accessForSlug(slug);
+  if (!a) return null;
+  var q = a.contenu.quiz;
+  if (!q) return null;
+  /* Forme Worker SA9 : { final: [...questions avec answer/explain], modules: [...] } */
+  if (!Array.isArray(q) && Array.isArray(q.final) && q.final.length) return q.final;
+  if (Array.isArray(q) && q.length) return q;
+  if (!Array.isArray(q) && Array.isArray(q.questions) && q.questions.length) return q.questions;
+  return null;
+}
+function normalizeRef(v){
+  var ref = String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (ref && !/^AL-/.test(ref)) ref = 'AL-' + ref;
+  return ref;
+}
 
 function defaultState(){
   return { user: null, cart: [], enrollments: {}, orders: [] };
@@ -958,8 +1040,9 @@ function viewLesson(slug, lessonId){
   var l = lessons[idx];
   setTitle(l.title + ' · ' + c.title);
   var enr = state.enrollments[slug] || null;
+  var paidBody = paidLessonBody(slug, l.id, l.mi) || l.body || '';
   if (!enr && idx > 0){
-    return '<section class="wrap narrow"><div class="auth-card"><p class="eyebrow"><span class="eyebrow-line"></span>Aperçu gratuit</p><h1 class="page-title">' + esc(l.title) + '</h1><p class="lead-sm">La première leçon de « ' + esc(c.title) + ' » est offerte. Pour débloquer les ' + lessons.length + ' leçons et le quiz final, commande la formation : tu reçois une référence de commande et les instructions de paiement.</p><a class="btn btn-gold" href="#/formation/' + slug + '">Voir la formation</a></div></section>';
+    return '<section class="wrap narrow"><div class="auth-card"><p class="eyebrow"><span class="eyebrow-line"></span>Aperçu gratuit</p><h1 class="page-title">' + esc(l.title) + '</h1><p class="lead-sm">La première leçon de « ' + esc(c.title) + ' » est offerte. Pour débloquer les ' + lessons.length + ' leçons et le quiz final, commande la formation : tu reçois une référence de commande et les instructions de paiement. Déjà payé ? <a href="#/acces">Ouvre ton cours avec ta référence</a>.</p><a class="btn btn-gold" href="#/formation/' + slug + '">Voir la formation</a><a class="btn btn-line" href="#/acces">J\'ai déjà payé</a></div></section>';
   }
   var doneIds = enr ? enr.lessons : [];
   var isDone = doneIds.indexOf(l.id) !== -1;
@@ -1005,7 +1088,7 @@ function viewLesson(slug, lessonId){
         '<p class="eyebrow"><span class="eyebrow-line"></span>' + esc(l.module) + '</p>' +
         '<h1>' + esc(l.title) + '</h1>' +
         '<p class="lesson-meta">Leçon ' + (idx + 1) + ' sur ' + total + ' · ' + esc(c.title) + ' · ' + c.hours + ' h de parcours</p>' +
-        (l.body ? ('<p class="lesson-body">' + esc(l.body) + '</p>') : '<div class="lesson-locked"><p class="lead-sm"><strong>Leçon payante</strong> — le texte de cette leçon est protégé et n\'est pas publié dans la page. Après la commande et la vérification du paiement, l\'accès à la leçon et aux explications du quiz est ouvert (référence de commande + instructions de paiement envoyées par courriel).</p><a class="btn btn-gold" href="#/formation/' + slug + '">Commander la formation</a><a class="btn btn-line" href="mailto:info.areliaduir@gmail.com?subject=ACADEMY%20' + encodeURIComponent(slug) + '">Écrire à info.areliaduir@gmail.com</a></div>') +
+        (l.body ? ('<p class="lesson-body">' + esc(l.body) + '</p>') : (paidBody ? ('<p class="lesson-body">' + esc(paidBody) + '</p>') : '<div class="lesson-locked"><p class="lead-sm"><strong>Leçon payante</strong> — le texte de cette leçon est protégé et n\'est pas publié dans la page. Après la commande et la vérification du paiement, l\'accès à la leçon et aux explications du quiz est ouvert (référence de commande + instructions de paiement envoyées par courriel).</p><a class="btn btn-gold" href="#/formation/' + slug + '">Commander la formation</a><a class="btn btn-line" href="#/acces">J\'ai déjà payé — ouvrir mon cours</a><a class="btn btn-line" href="mailto:info.areliaduir@gmail.com?subject=ACADEMY%20' + encodeURIComponent(slug) + '">Écrire à info.areliaduir@gmail.com</a></div>')) +
         '<div class="lesson-actions">' +
           '<button type="button" class="btn ' + (isDone ? 'btn-done' : 'btn-gold') + '" data-action="toggle-lesson" data-slug="' + slug + '" data-lesson="' + l.id + '" aria-pressed="' + (isDone ? 'true' : 'false') + '">' + toggleLabel + '</button>' +
           '<a class="btn btn-line" href="#/formation/' + slug + '">Retour à la formation</a>' +
@@ -1048,7 +1131,14 @@ function qCardHtml(q, i, lq){
   }).join('');
   var fb = '';
   if (lq){
-    fb = '<p class="q-feedback">Réponse enregistrée. La correction du quiz est vérifiée après paiement (accès acheteur).</p>';
+    if (lq.en_attente_correction){
+      fb = '<p class="q-feedback">Réponse enregistrée. La correction du quiz est vérifiée après paiement (accès acheteur).</p>';
+    } else {
+      var ans = lq.correct ? lq.correct[i] : null;
+      var ok = (ans != null && Number(ans) === Number(chosen));
+      var explain = (lq.explain && lq.explain[i]) ? String(lq.explain[i]) : '';
+      fb = '<p class="q-feedback">' + (ok ? 'Bonne réponse.' : 'Réponse incorrecte' + (ans != null ? ' — bonne réponse : ' + esc(String(q.choices[Number(ans)] || '')) : '') + '.') + (explain ? ' ' + esc(explain) : '') + '</p>';
+    }
   }
   return '<fieldset class="q-card" data-q="' + i + '">' +
     '<legend class="sr-only">Question ' + (i + 1) + '</legend>' +
@@ -1067,6 +1157,7 @@ function viewQuiz(slug){
   var show = !!(lastQuiz && lastQuiz.slug === slug && lastQuiz.submitted);
   var lq = show ? lastQuiz : null;
   var qHtml = c.quiz.map(function(q, i){ return qCardHtml(q, i, lq); }).join('');
+  var paidQ = paidQuiz(slug);
 
   var banner = '';
   if (saved && !show){
@@ -1086,6 +1177,7 @@ function viewQuiz(slug){
         '<p class="eyebrow"><span class="eyebrow-line"></span>Évaluation · ' + esc(c.title) + '</p>' +
         '<h1 class="page-title">Quiz final</h1>' +
         '<p class="lead-sm">' + c.quiz.length + ' questions · seuil de réussite 70 % · réessayable autant que tu veux. Choisis une réponse par question, puis soumets.</p>' +
+        (paidQ ? '<p class="small muted">Correction débloquée par ta référence payée : bonne réponse et explication après chaque question.</p>' : '') +
       '</div>' +
       banner +
       '<form id="quizForm" data-slug="' + slug + '" novalidate>' +
@@ -1276,6 +1368,12 @@ function viewCart(){
             '<a class="btn btn-ghost" href="#/formations">Continuer mes achats</a>' +
           '</div>' +
           '<p class="small muted">Prochaine étape : paie le total (<strong>' + esc(String(lastOrder.total_cad || '')) + ' $ CA</strong>) par Interac à info.areliaduir@gmail.com (message « ACADEMY ' + esc(lastOrder.ref || '') + ' ») ou en USDC Base (0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, référence ' + esc(lastOrder.ref || '') + '), puis écris à info.areliaduir@gmail.com avec ta référence et ta preuve. L’accès est ouvert après vérification du paiement.</p>' +'<p><a class="btn btn-gold btn-sm" href="mailto:info.areliaduir@gmail.com?subject=ACADEMY%20' + encodeURIComponent(lastOrder.ref || '') + '">Écrire à info.areliaduir@gmail.com</a></p>' +
+          '<div class="access-box" style="box-shadow:none;margin:18px 0 0">' +
+            '<h2 style="font-size:20px">Paiement envoyé ? Ouvre ton cours</h2>' +
+            '<p class="lead-sm">Après vérification de ton paiement, entre ta référence <strong>' + esc(lastOrder.ref || '') + '</strong> dans la zone « Déjà payé ? » pour ouvrir le texte des leçons et la correction du quiz.</p>' +
+            '<a class="btn btn-gold btn-sm" href="#/acces" data-action="go-acces" data-ref="' + esc(lastOrder.ref || '') + '">Déjà payé ? Ouvrir mon cours</a>' +
+            '<p class="small muted">Interac : info.areliaduir@gmail.com (message « ACADEMY ' + esc(lastOrder.ref || '') + ' ») · USDC Base : 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554 · USDC Solana : 7RVU9fR6w5uCrChTecuRJNUMsss5QZEaKT8uhpn84kPS. Aucune carte demandée sur le site.</p>' +
+          '</div>' +
         '</div>' +
       '</section>';
     }
@@ -1337,6 +1435,51 @@ function viewCart(){
           '<p class="small muted">Paiement : USDC Base 0x27Ac5f9C0bCE791973e3BAE602c8830B553c8554, USDC Solana 7RVU9fR6w5uCrChTecuRJNUMsss5QZEaKT8uhpn84kPS, ou virement Interac info.areliaduir@gmail.com (message « ACADEMY »). <a href=\"https://kallok-code.github.io/libellule-eco/payer.html\" target=\"_blank\" rel=\"noopener\">payer.html</a>. Après le paiement, écris à info.areliaduir@gmail.com avec le hash de la transaction ; l\'accès est ouvert dès réception.</p>' +
         '</div>' +
       '</aside>' +
+    '</div>' +
+  '</section>';
+}
+
+/* ======================= VUE : DÉJÀ PAYÉ ? (accès par référence) ======================= */
+function viewAcces(){
+  setTitle('Déjà payé ?');
+  var refs = Object.keys(ACADEMY_CONTENU);
+  var loaded = '';
+  if (refs.length){
+    loaded = '<div class="panel" id="accesList" style="margin-top:18px">' +
+      '<h2>Accès ouverts dans ce navigateur</h2>' +
+      '<p class="panel-sub">Le contenu payé est arrivé par le service après vérification du paiement.</p>' +
+      '<ul class="order-list">' +
+      refs.map(function(ref){
+        var e = ACADEMY_CONTENU[ref];
+        var slugs = Object.keys(e.contenu || {}).filter(function(s){ return !!bySlug(s); });
+        return '<li><strong>' + esc(ref) + '</strong>' +
+          slugs.map(function(s){
+            var c = bySlug(s);
+            var first = lessonsOf(c)[0];
+            return ' · <a class="order-link" href="#/lecon/' + s + '/' + first.id + '">' + esc(c.title) + ' →</a>';
+          }).join('') + '</li>';
+      }).join('') +
+      '</ul></div>';
+  }
+  return '' +
+  '<section class="wrap narrow">' +
+    '<div class="access-box">' +
+      '<p class="eyebrow"><span class="eyebrow-line"></span>Déjà payé ?</p>' +
+      '<h2>Ouvre ton cours avec ta référence</h2>' +
+      '<p class="lead-sm">Entre la référence reçue à la commande (ex. : AL-20261231-XXXXXX). Le service vérifie ton paiement et ouvre le texte des leçons et la correction du quiz de ce navigateur.</p>' +
+      '<form id="accessForm" novalidate>' +
+        '<div class="access-row">' +
+          '<div class="field"><label for="acRef">Référence de commande</label><input id="acRef" name="acRef" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AL-AAAAMMJJ-XXXXXX" required></div>' +
+          '<button type="submit" class="btn btn-gold" id="acBtn">Ouvrir mon cours</button>' +
+        '</div>' +
+      '</form>' +
+      '<p class="access-msg" id="accessMsg" role="status" aria-live="polite"></p>' +
+      '<p class="small muted">Ta référence est dans ta confirmation de commande (courriel ou page panier). Paiement en attente de vérification ? Écris à <a href="mailto:info.areliaduir@gmail.com">info.areliaduir@gmail.com</a> avec ta référence et ta preuve (Interac ou hash USDC).</p>' +
+    '</div>' +
+    loaded +
+    '<div class="hero-cta" style="margin-top:22px">' +
+      '<a class="btn btn-line" href="#/formations">Voir les formations</a>' +
+      '<a class="btn btn-ghost" href="#/aide">Aide et FAQ</a>' +
     '</div>' +
   '</section>';
 }
@@ -1414,7 +1557,7 @@ function updateChrome(seg){
   }
   var cartLink = document.getElementById('navPanier');
   if (cartLink) cartLink.setAttribute('aria-label', 'Panier, ' + n + (n > 1 ? ' articles' : ' article'));
-  var map = { '': 'navHome', 'formations': 'navFormations', 'formation': 'navFormations', 'lecon': 'navFormations', 'quiz': 'navFormations', 'certificat': 'navFormations', 'aide': 'navAide', 'compte': 'navCompte', 'panier': 'navPanier' };
+  var map = { '': 'navHome', 'formations': 'navFormations', 'formation': 'navFormations', 'lecon': 'navFormations', 'quiz': 'navFormations', 'certificat': 'navFormations', 'aide': 'navAide', 'acces': 'navAide', 'compte': 'navCompte', 'panier': 'navPanier' };
   var activeId = map[seg] || '';
   ['navHome', 'navFormations', 'navAide', 'navCompte', 'navPanier'].forEach(function(id){
     var el = document.getElementById(id);
@@ -1439,6 +1582,7 @@ function render(keepScroll){
   else if (seg === 'panier') html = viewCart();
   else if (seg === 'certificat') html = viewCert(r.parts[1] || '');
   else if (seg === 'aide') html = viewAide();
+  else if (seg === 'acces') html = viewAcces();
   else html = view404(r.parts.join('/'));
   main.innerHTML = html;
   if (seg === 'formations') updateCatalogue();
@@ -1513,6 +1657,70 @@ function handleOrder(f){
       msg.className = 'form-msg err';
     });
 }
+function handleAccess(f){
+  var refEl = f.querySelector('#acRef');
+  var msg = document.getElementById('accessMsg') || f.querySelector('#accessMsg');
+  var btn = document.getElementById('acBtn');
+  if (!refEl) return;
+  var ref = normalizeRef(refEl.value);
+  if (!ref || !/^AL-[A-Z0-9]+-[A-Z0-9]+$/.test(ref)){
+    if (msg){ msg.textContent = 'Entre ta référence de commande (ex. : AL-20261231-XXXXXX).'; msg.className = 'access-msg'; }
+    refEl.focus();
+    return;
+  }
+  if (typeof fetch !== 'function'){
+    if (msg){ msg.textContent = 'Service inaccessible dans ce navigateur — écris à info.areliaduir@gmail.com avec ta référence.'; msg.className = 'access-msg'; }
+    return;
+  }
+  if (msg){ msg.textContent = 'Vérification de ta référence…'; msg.className = 'access-msg'; }
+  if (btn) btn.disabled = true;
+  fetch(LUMIERE_SERVICE + '/academie/acces/' + encodeURIComponent(ref), { method: 'GET', headers: { 'accept': 'application/json' } })
+    .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j || {} }; }, function(){ return { status: r.status, j: {} }; }); })
+    .then(function(res){
+      if (btn) btn.disabled = false;
+      if (res.status === 200){
+        var j = res.j || {};
+        var contenu = j.contenu || {};
+        var slugs = Object.keys(contenu).filter(function(s){ return !!bySlug(s); });
+        if (!slugs.length){
+          if (msg){ msg.textContent = 'Le service a répondu, mais aucun parcours reconnu dans cette référence. Écris à info.areliaduir@gmail.com avec ta référence ' + ref + '.'; msg.className = 'access-msg'; }
+          return;
+        }
+        ACADEMY_CONTENU[ref] = { ref: ref, etat: j.etat || 'paye', items: j.items || [], total_cad: j.total_cad, paye_le: j.paye_le || '', methode: j.methode || '', contenu: contenu, date: new Date().toISOString() };
+        persistAccess();
+        slugs.forEach(function(s){
+          var enr = ensureEnrollment(s);
+          if (!enr.paid_ref) enr.paid_ref = ref;
+        });
+        persist();
+        var names = slugs.map(function(s){ return bySlug(s).title; }).join(', ');
+        var firstHref = '#/lecon/' + slugs[0] + '/' + lessonsOf(bySlug(slugs[0]))[0].id;
+        toast('Accès ouvert pour la référence ' + ref + '.');
+        render(true);
+        /* Le formulaire est reconstruit par render() : le message de succes est repose ici.
+           Contenu = textes echappes par esc() + un seul lien statique construit depuis nos slugs. */
+        var msg2 = document.getElementById('accessMsg');
+        if (msg2){
+          msg2.innerHTML = 'Paiement vérifié — <strong>' + esc(ref) + '</strong> : ' + esc(names) + ' ouvert' + (slugs.length > 1 ? 's' : '') + '. <a href="' + firstHref + '">Ouvrir la première leçon →</a>';
+          msg2.className = 'access-msg ok';
+        }
+        return;
+      }
+      if (res.status === 403){
+        if (msg){ msg.textContent = 'Paiement en attente de vérification — envoie ta référence (' + ref + ') et ta preuve (Interac ou hash USDC) à info.areliaduir@gmail.com.'; msg.className = 'access-msg'; }
+        return;
+      }
+      if (res.status === 404){
+        if (msg){ msg.textContent = 'Référence inconnue (' + ref + '). Vérifie les caractères (ex. : AL-20261231-XXXXXX) et la casse — la référence est dans ta confirmation de commande.'; msg.className = 'access-msg'; }
+        return;
+      }
+      if (msg){ msg.textContent = 'Le service d\'accès a répondu ' + res.status + ' — réessaie dans un instant ou écris à info.areliaduir@gmail.com avec ta référence ' + ref + '.'; msg.className = 'access-msg'; }
+    })
+    .catch(function(){
+      if (btn) btn.disabled = false;
+      if (msg){ msg.textContent = 'Service d\'accès injoignable — réessaie dans un moment. Si ça persiste, écris à info.areliaduir@gmail.com avec ta référence ' + ref + '.'; msg.className = 'access-msg'; }
+    });
+}
 function handleQuizSubmit(f){
   var slug = f.getAttribute('data-slug');
   var c = bySlug(slug);
@@ -1544,6 +1752,29 @@ function handleQuizSubmit(f){
   var total = c.quiz.length;
   var enr = state.enrollments[slug] || null;
   var now = new Date();
+  /* Correction locale si un acces paye (reference verifiee) est stocke dans ce navigateur. */
+  var paidQ = paidQuiz(slug);
+  if (paidQ && paidQ.length === total){
+    var correct = [], explain = [], score = 0;
+    for (var qi = 0; qi < total; qi++){
+      var src = paidQ[qi] || {};
+      var answer = (src.answer != null) ? src.answer : (src.reponse != null ? src.reponse : src.correct);
+      var idxAns = (typeof answer === 'string' && /^\d+$/.test(answer)) ? Number(answer) : answer;
+      correct.push(idxAns);
+      explain.push(src.explain || src.explication || '');
+      if (idxAns != null && Number(idxAns) === Number(answers[qi])) score++;
+    }
+    var percent = pct(score, total);
+    var passed = percent >= PASS_THRESHOLD;
+    lastQuiz = { slug: slug, answers: answers, submitted: true, score: score, total: total, percent: percent, passed: passed, correct: correct, explain: explain };
+    if (enr && passed){
+      enr.quiz = { score: score, total: total, percent: percent, passed: true, date: now.toISOString() };
+      persist();
+    }
+    toast('Quiz corrigé : ' + score + ' / ' + total + ' (' + percent + ' %).');
+    render(false);
+    return;
+  }
   /* Reponses correctes non publiques : la correction est verifiee cote serveur apres paiement. */
   lastQuiz = { slug: slug, answers: answers, submitted: true, score: null, total: total, percent: null, passed: false, en_attente_correction: true };
   if (enr){
@@ -1601,6 +1832,10 @@ document.addEventListener('click', function(e){
   } else if (action === 'reset-filters'){
     cat = { q: '', category: '', sort: 'default' };
     render(true);
+  } else if (action === 'go-acces'){
+    var gRef = t.getAttribute('data-ref') || '';
+    var acInput = document.getElementById('acRef');
+    if (acInput && gRef) acInput.value = gRef;
   } else if (action === 'reveal-order'){
     var box = document.getElementById('orderBox');
     var btn = document.getElementById('checkoutBtn');
@@ -1624,6 +1859,7 @@ document.addEventListener('submit', function(e){
   if (f.id === 'loginForm'){ e.preventDefault(); handleLogin(f); }
   else if (f.id === 'orderForm'){ e.preventDefault(); handleOrder(f); }
   else if (f.id === 'quizForm'){ e.preventDefault(); handleQuizSubmit(f); }
+  else if (f.id === 'accessForm'){ e.preventDefault(); handleAccess(f); }
 });
 
 document.addEventListener('input', function(e){
@@ -1651,6 +1887,7 @@ window.addEventListener('hashchange', function(){
 /* ======================= DÉMARRAGE ======================= */
 function init(){
   state = load();
+  ACADEMY_CONTENU = loadAccess();
   render(false);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
